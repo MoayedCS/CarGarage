@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}CarGarage{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/cars/list/">Cars List</a> |
+            <a href="/cars/cheap/">Cheap Cars</a> |
+            <a href="/cars/search2/">Search 2</a> |
+            <a href="/cars/sorted/">Sorted Cars</a> |
+            <a href="/cars/stats/">Stats</a> |
+            <a href="/cars/branches/">Branches</a> |
+            <a href="/cars/search/">Search Form</a> |
+
+            {% if user.is_authenticated %}
+                <span>Signed in as: <strong>{{ user.username }}</strong></span> |
+                <a href="/users/logout/">Logout</a>
+            {% else %}
+                <a href="/users/login/">Login</a> |
+                <a href="/users/register/">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <hr>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p><strong>{{ message.tags|upper }}:</strong> {{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <div>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <span>{{ form.username.errors|striptags }}</span>
+        {% endif %}
+    </div>
+    <br>
+
+    <div>
+        <label for="{{ form.password.id_for_label }}">Password:</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <span>{{ form.password.errors|striptags }}</span>
+        {% endif %}
+    </div>
+    <br>
+
+    <button type="submit">Login</button>
+</form>
+
+<p>Don't have an account? <a href="/users/register/">Register</a></p>
+{% endblock %}
