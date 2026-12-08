@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block title %}Cheap cars{% endblock %}
+{% block content %}
+    <h1>Cars at 150 or less per day</h1>
+    {% include "carmodule/car_table.html" with cars=cars %}
+{% endblock %}

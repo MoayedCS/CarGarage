@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %}Car statistics{% endblock %}
+{% block content %}
+    <h1>Car statistics</h1>
+    <dl>
+        <dt>Total cars</dt><dd>{{ total_cars }}</dd>
+        <dt>Total daily price</dt><dd>{{ total_daily_price|default_if_none:"0" }}</dd>
+        <dt>Average daily price</dt><dd>{{ average_daily_price|default_if_none:"0" }}</dd>
+        <dt>Highest daily price</dt><dd>{{ highest_daily_price|default_if_none:"0" }}</dd>
+        <dt>Lowest daily price</dt><dd>{{ lowest_daily_price|default_if_none:"0" }}</dd>
+    </dl>
+{% endblock %}

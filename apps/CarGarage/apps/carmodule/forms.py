@@ -15,6 +15,6 @@ class CustomerForm(forms.ModelForm):
         model = Customer
         fields = ['full_name', 'phone']
 class CarSearchForm(forms.Form):
-    keyword = forms.CharField(max_length=100, required=False, label='Search by Model Name')
-    search_model = forms.BooleanField(required=False, label='Search by Model Name')
-    search_brand = forms.BooleanField(required=False, label='Search by Brand')
+    keyword = forms.CharField(max_length=100, required=False, label='Keyword')
+    search_model = forms.BooleanField(required=False, label='Search model name')
+    search_brand = forms.BooleanField(required=False, label='Search brand')

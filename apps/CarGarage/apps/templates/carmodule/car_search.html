@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}Search cars{% endblock %}
+{% block content %}
+    <h1>Search cars</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+    {% if searched %}
+        <h2>Results</h2>
+        {% include "carmodule/car_table.html" with cars=cars %}
+    {% endif %}
+{% endblock %}

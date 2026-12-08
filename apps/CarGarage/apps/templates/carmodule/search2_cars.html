@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block title %}Cars newer than 2020{% endblock %}
+{% block content %}
+    <h1>Cars newer than 2020 with “to” in the model or brand</h1>
+    {% include "carmodule/car_table.html" with cars=cars %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %}Edit car{% endblock %}
+{% block content %}
+    <h1>Edit car</h1>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include "carmodule/_car_form_fields.html" %}
+        <button type="submit">Save changes</button>
+    </form>
+{% endblock %}

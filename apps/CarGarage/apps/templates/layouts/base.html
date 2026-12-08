@@ -1,44 +1,41 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}CarGarage{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'main.css' %}">
 </head>
 <body>
     <header>
-        <nav>
-            <a href="/cars/list/">Cars List</a> |
-            <a href="/cars/cheap/">Cheap Cars</a> |
-            <a href="/cars/search2/">Search 2</a> |
-            <a href="/cars/sorted/">Sorted Cars</a> |
-            <a href="/cars/stats/">Stats</a> |
-            <a href="/cars/branches/">Branches</a> |
-            <a href="/cars/search/">Search Form</a> |
-
+        <nav aria-label="Main navigation">
+            <a href="{% url 'cars_list' %}">Cars</a>
+            <a href="{% url 'cheap_cars' %}">Cheap cars</a>
+            <a href="{% url 'search_cars' %}">Year and model search</a>
+            <a href="{% url 'sorted_cars' %}">Sort by price</a>
+            <a href="{% url 'stats' %}">Statistics</a>
+            <a href="{% url 'branches_list' %}">Branches</a>
+            <a href="{% url 'add_car' %}">Add a car</a>
+            <a href="{% url 'car_search' %}">Search</a>
             {% if user.is_authenticated %}
-                <span>Signed in as: <strong>{{ user.username }}</strong></span> |
+                <span>Signed in as <strong>{{ user.username }}</strong></span>
                 <a href="/users/logout/">Logout</a>
             {% else %}
-                <a href="/users/login/">Login</a> |
+                <a href="/users/login/">Login</a>
                 <a href="/users/register/">Register</a>
             {% endif %}
         </nav>
     </header>
 
-    <hr>
-
     {% if messages %}
-        <div class="messages">
+        <section class="messages" aria-label="Notifications">
             {% for message in messages %}
-                <p><strong>{{ message.tags|upper }}:</strong> {{ message }}</p>
+                <p class="message {{ message.tags }}">{{ message }}</p>
             {% endfor %}
-        </div>
+        </section>
     {% endif %}
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+    <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

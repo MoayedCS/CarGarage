@@ -1,0 +1,37 @@
+{% if cars %}
+    <table>
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>Brand</th>
+                <th>Year</th>
+                <th>Daily price</th>
+                <th>Branch</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+                <tr>
+                    <td>{{ car.model_name }}</td>
+                    <td>{{ car.brand }}</td>
+                    <td>{{ car.year }}</td>
+                    <td>{{ car.daily_price }}</td>
+                    <td>{{ car.branch.city }}</td>
+                    <td>
+                        {% if car.image %}
+                            <img src="{{ car.image.url }}" alt="{{ car }}" width="120">
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'edit_car' car.id %}">Edit</a>
+                        <a href="{% url 'delete_car' car.id %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No cars found.</p>
+{% endif %}

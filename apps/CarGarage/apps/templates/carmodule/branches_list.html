@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}Branches{% endblock %}
+{% block content %}
+    <h1>Branches</h1>
+    {% if branches %}
+        <ul>
+            {% for branch in branches %}
+                <li>{{ branch.city }} — {{ branch.car_count }} cars</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No branches found.</p>
+    {% endif %}
+{% endblock %}
